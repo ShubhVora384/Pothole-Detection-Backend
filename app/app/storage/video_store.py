@@ -19,25 +19,18 @@ def save_store(store):
         json.dump(store, f, indent=4)
 
 
-# ---------------- GLOBAL STORE ----------------
-video_store = load_store()
-
-
 # ---------------- ADD VIDEO ----------------
 def add_video(video_id, path, stats):
-
-    video_store[video_id] = {
+    store = load_store()  # always reload
+    store[video_id] = {
         "path": path,
         "stats": stats
     }
+    save_store(store)
 
-    save_store(video_store)
-
-
-# ---------------- GET VIDEO ----------------
 def get_video(video_id):
-    return video_store.get(video_id)
+    store = load_store()
+    return store.get(video_id)
 
 def get_all_videos():
-    print("Getting all videos from store", video_store, flush=True)
-    return video_store
+    return load_store()

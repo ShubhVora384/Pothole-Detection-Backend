@@ -32,7 +32,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["X-Pothole-Count", "X-Video-ID"], 
+    expose_headers=["X-Pothole-Count", "X-Video-ID","Content-Range", "Accept-Ranges", "Content-Length"], 
 )
  
 app.include_router(api_router)
