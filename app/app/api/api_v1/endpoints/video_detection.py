@@ -31,6 +31,14 @@ async def get_video_stats(video_id: str):
 
     return stats
 
+
+@router.get("/all_videos")
+def get_all_videos():
+    print("Getting all videos from endpoint")
+    videos = video_detection_crud.get_all_videos_crud()
+
+    return videos
+
 @router.get("/{video_id}")
 async def get_processed_video(video_id: str, request: Request):
     path = await video_detection_crud.get_video_path_crud(video_id)
@@ -85,9 +93,6 @@ async def get_processed_video(video_id: str, request: Request):
         }
     )
 
-@router.get("/all_videos")
-def get_all_videos():
-    print("Getting all videos from endpoint")
-    videos = video_detection_crud.get_all_videos_crud()
-
-    return videos
+@router.get("/analytics/overview")
+def analytics_overview():
+    return video_detection_crud.get_analytics_overview_crud()

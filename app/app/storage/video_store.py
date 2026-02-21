@@ -1,5 +1,6 @@
 import json
 import os
+from datetime import datetime
 
 STORE_FILE = "/home/shubh/projects/Pothole-detection/backend/app/app/storage/video_storage.json"
 
@@ -24,7 +25,8 @@ def add_video(video_id, path, stats):
     store = load_store()  # always reload
     store[video_id] = {
         "path": path,
-        "stats": stats
+        "stats": stats,
+        "processed_at": datetime.now().strftime("%Y-%m-%d %H:%M")
     }
     save_store(store)
 
