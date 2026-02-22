@@ -21,14 +21,21 @@ def save_store(store):
 
 
 # ---------------- ADD VIDEO ----------------
-def add_video(video_id, path, stats):
-    store = load_store()  # always reload
+def add_video(video_id, path, stats, city=None, area=None):
+
+    store = load_store()
+
     store[video_id] = {
         "path": path,
         "stats": stats,
-        "processed_at": datetime.now().strftime("%Y-%m-%d %H:%M")
+        "location": {
+            "city": city,
+            "area": area
+        }
     }
+
     save_store(store)
+
 
 def get_video(video_id):
     store = load_store()

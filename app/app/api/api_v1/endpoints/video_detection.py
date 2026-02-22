@@ -1,5 +1,5 @@
 import os
-from fastapi import APIRouter, HTTPException, UploadFile, File, Request
+from fastapi import APIRouter, HTTPException, UploadFile, File, Request, Form
 from fastapi.responses import Response, FileResponse, JSONResponse, StreamingResponse
 from app.crud.video_detection_crud import video_detection_crud
 
@@ -7,18 +7,29 @@ router = APIRouter()
 
 
 @router.post("/detect")
-async def detect_video(file: UploadFile = File(...)):
-
+async def detect_video(
+    file: UploadFile = File(...),
+    city: str = Form(None),
+    area: str = Form(None)
+):
     video_bytes = await file.read()
 
-    video_id, video, stats = await video_detection_crud.detect_video_crud(video_bytes)
+    video_id, video, stats = await video_detection_crud.detect_video_crud(
+        video_bytes,
+        city,
+        area
+    )
 
-    headers = {
-        "X-Video-ID": video_id,
-        "X-Pothole-Count": str(stats["pothole_count"])
-    }
-
-    return JSONResponse(content={"video_id": video_id, "stats": stats})
+    return JSONResponse(
+        content={
+            "video_id": video_id,
+            "stats": stats,
+            "location": {
+                "city": city,
+                "area": area
+            }
+        }
+    )
 
 
 @router.get("/{video_id}/stats")
@@ -96,3 +107,7 @@ async def get_processed_video(video_id: str, request: Request):
 @router.get("/analytics/overview")
 def analytics_overview():
     return video_detection_crud.get_analytics_overview_crud()
+
+@router.get("/analytics/area")
+def get_area_analytics():
+    return video_detection_crud.get_area_analytics_crud()
